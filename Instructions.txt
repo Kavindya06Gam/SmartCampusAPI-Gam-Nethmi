@@ -1,0 +1,63 @@
+Quick verification — open these URLs in your browser first:
+
+1. Discovery endpoint (should return JSON immediately):
+http://localhost:8080/SmartCampusAPI/api/v1/
+2. Get all rooms (should return the 2 seeded rooms):
+http://localhost:8080/SmartCampusAPI/api/v1/rooms
+
+If the browser shows JSON — you're fully working. Now test in Postman:
+POST a new room
+
+Method: POST
+URL: http://localhost:8080/SmartCampusAPI/api/v1/rooms
+Body → raw → JSON:
+
+json{
+    "id": "HALL-01",
+    "name": "Main Hall",
+    "capacity": 200
+}
+Expected: 201 Created
+
+POST a sensor with valid roomId
+
+Method: POST
+URL: http://localhost:8080/SmartCampusAPI/api/v1/sensors
+Body → raw → JSON:
+
+json{
+    "id": "CO2-001",
+    "type": "CO2",
+    "status": "ACTIVE",
+    "currentValue": 0.0,
+    "roomId": "LIB-301"
+}
+Expected: 201 Created
+
+POST a sensor with invalid roomId (tests 422)
+json{
+    "id": "TEMP-999",
+    "type": "Temperature",
+    "status": "ACTIVE",
+    "currentValue": 0.0,
+    "roomId": "FAKE-ROOM"
+}
+Expected: 422 with error message
+
+POST a reading
+
+Method: POST
+URL: http://localhost:8080/SmartCampusAPI/api/v1/sensors/CO2-001/readings
+Body → raw → JSON:
+
+json{
+    "value": 450.5
+}
+Expected: 201 Created
+
+Test 409 — try to delete a room that has sensors
+
+Method: DELETE
+URL: http://localhost:8080/SmartCampusAPI/api/v1/rooms/LIB-301
+
+Expected: 409 Conflict

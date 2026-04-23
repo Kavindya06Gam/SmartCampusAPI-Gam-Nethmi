@@ -1,0 +1,18 @@
+# Ignore Maven build output
+target/
+*.war
+
+# Ignore IDE-specific files
+.idea/
+*.iml
+out/
+.settings/
+.project/
+.classpath/
+nbproject/
+nbactions.xml
+nb-configuration.xml
+
+# Ignore OS-generated files
+Thumbs.db
+.DS_Store
